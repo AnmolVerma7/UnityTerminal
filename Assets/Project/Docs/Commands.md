@@ -12,7 +12,7 @@ Shell prompt fields (`username`, `host`, `path`) and welcome text live on a **Te
 | `whoami` | `whoami` | Prints the current username from the active shell session (from the terminal profile). |
 | `pwd` | `pwd` | Prints the current working directory path from the shell session. |
 | `date` | `date` | Prints the local date and time (e.g. weekday, month day year, 12-hour clock with am/pm). |
-| `printmsg` | `printmsg` | Re-prints all **welcome lines** from the terminal profile (same text shown at startup). |
+| `printmsg` | `printmsg [index]` | Re-prints welcome lines from the terminal profile; with an index, prints one line (e.g. `printmsg 0`). |
 
 ## Adding a command
 
@@ -22,7 +22,3 @@ Shell prompt fields (`username`, `host`, `path`) and welcome text live on a **Te
 4. Add a row to this file.
 
 `help` picks up new commands automatically from the registry.
-
-## Planned
-
-- **`printmsg <index>`** — print a single welcome line by index (e.g. `printmsg 0`).

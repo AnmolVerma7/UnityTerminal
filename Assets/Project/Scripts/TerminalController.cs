@@ -30,7 +30,7 @@ public class TerminalController : MonoBehaviour
         commandRegistry.Register(new WhoAmICommand(session));
         commandRegistry.Register(new DateCommand());
         commandRegistry.Register(new PwdCommand(session));
-        commandRegistry.Register(new PrintMsgCommand(profile));
+        commandRegistry.Register(new PrintMsgCommand(profile, themeApplier));
     }
 
     /// <summary>
