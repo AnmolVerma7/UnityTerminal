@@ -19,4 +19,13 @@ public class TerminalProfile : ScriptableObject
         "Terminal initialized.",
         "Type 'help' for a list of commands."
     };
+
+    [Header("Preset Messages")]
+    [TextArea(1, 8)]
+    public string[] presetMessages =
+    {
+        "Hello You!",
+        "System operational.",
+        "Access granted."
+    };
 }
