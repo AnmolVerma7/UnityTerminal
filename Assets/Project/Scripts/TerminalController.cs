@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 /// <summary>
 /// High-level terminal logic. Subscribes to the input handler, echoes the
@@ -30,7 +31,7 @@ public class TerminalController : MonoBehaviour
         commandRegistry.Register(new WhoAmICommand(session));
         commandRegistry.Register(new DateCommand());
         commandRegistry.Register(new PwdCommand(session));
-        commandRegistry.Register(new PrintMsgCommand(profile, themeApplier));
+        commandRegistry.Register(new PrintMsgCommand(profile));
     }
 
     /// <summary>
@@ -99,24 +100,43 @@ public class TerminalController : MonoBehaviour
         }
         else
         {
-            TerminalTheme theme = themeApplier != null ? themeApplier.Theme : null;
-            string message = "Unknown command: " + commandText + "\n" + "Type 'help' for a list of commands.";
-            terminalView.AppendLine(theme != null
-                ? TerminalRichText.Colorize(theme.error, message)
-                : message);
+            ApplyCommandResult(CommandResult.Error(
+                "Unknown command: " + commandText + "\n" +
+                "Type 'help' for a list of commands."));
         }
 
         inputHandler.ClearAndFocus();
     }
 
+    /// <summary>Applies clear/output; colorizes <see cref="CommandResult.IsError"/> lines when themed.</summary>
     private void ApplyCommandResult(CommandResult result)
     {
-        if (terminalView == null || result == null) return;
+        if (terminalView == null || result == null)
+            return;
 
         if (result.ShouldClearScreen)
             terminalView.Clear();
 
-        terminalView.AppendLines(result.OutputLines);
+        TerminalTheme theme = themeApplier != null
+            ? themeApplier.Theme
+            : null;
+
+        if (result.IsError && theme != null)
+        {
+            List<string> errorLines = new List<string>();
+
+            foreach (string line in result.OutputLines)
+            {
+                errorLines.Add(
+                    TerminalRichText.Colorize(theme.error, line));
+            }
+
+            terminalView.AppendLines(errorLines);
+        }
+        else
+        {
+            terminalView.AppendLines(result.OutputLines);
+        }
     }
 
     private void PrintWelcome()

@@ -28,12 +28,12 @@ Message text comes from the active **Terminal Profile** asset:
 | `printmsg` | Prints every preset message, one line per array entry. |
 | `printmsg <n>` | Prints the preset at index **n** (`1` = first preset, `2` = second, …). |
 
-### Welcome messages (`wmsg`, zero-based index)
+### Welcome messages (`wmsg`, one-based index)
 
 | Input | Behavior |
 |-------|----------|
 | `printmsg wmsg` | Prints every welcome line. |
-| `printmsg wmsg <n>` | Prints the welcome line at index **n** (`0` = first line, `1` = second, …). |
+| `printmsg wmsg <n>` | Prints the welcome line at index **n** (`1` = first line, `2` = second, …). |
 
 `wmsg` is case-insensitive.
 
@@ -46,7 +46,7 @@ Failures are printed as themed error lines when a terminal theme is active (`the
 | No profile on the command | `No terminal profile available.` |
 | Empty preset or welcome array | `No preset messages available.` / `No welcome messages available.` |
 | Non-numeric index | `Invalid preset message index.` / `Invalid welcome message index.` |
-| Index out of range | `Index out of range. Valid indices: <min>-<max>` (presets: `1`–count; welcome: `0`–count−1) |
+| Index out of range | `Index out of range. Valid indices: <min>-<max>` (presets and welcome: `1`–count) |
 | Too many arguments | `Usage: printmsg [index]` or `Usage: printmsg wmsg [index]` |
 
 ## Adding a command
